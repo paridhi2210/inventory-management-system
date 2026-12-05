@@ -25,6 +25,8 @@ public class ProductRequest {
     @NotNull(message = "Quantity is required")
     @PositiveOrZero(message = "Quantity cannot be negative")
     private Integer quantity;
+    @NotNull(message = "Category is required")
+private Long categoryId;
 
     public ProductRequest() {
     }
@@ -60,4 +62,11 @@ public class ProductRequest {
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
+    public Long getCategoryId() {
+    return categoryId;
+}
+
+public void setCategoryId(Long categoryId) {
+    this.categoryId = categoryId;
+}
 }

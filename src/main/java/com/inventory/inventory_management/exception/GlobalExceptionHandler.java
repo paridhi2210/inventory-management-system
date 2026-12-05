@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.inventory.inventory_management.dto.ApiErrorResponse;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -50,4 +51,21 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(response);
     }
+    @ExceptionHandler(ResponseStatusException.class)
+public ResponseEntity<ApiErrorResponse> handleResponseStatusException(
+        ResponseStatusException ex) {
+
+    int status = ex.getStatusCode().value();
+
+    ApiErrorResponse response = new ApiErrorResponse(
+            LocalDateTime.now(),
+            status,
+            "Request Failed",
+            List.of(ex.getReason() != null
+                    ? ex.getReason()
+                    : "Request failed")
+    );
+
+    return ResponseEntity.status(ex.getStatusCode()).body(response);
+}
 }

@@ -16,6 +16,9 @@ public class Product {
     private String description;
     private BigDecimal price;
     private int quantity;
+    @ManyToOne(fetch = FetchType.LAZY)
+@JoinColumn(name = "category_id")
+private Category category;
 
     // Required by JPA
     public Product() {
@@ -58,4 +61,11 @@ public class Product {
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
+    public Category getCategory() {
+    return category;
+}
+
+public void setCategory(Category category) {
+    this.category = category;
+}
 }

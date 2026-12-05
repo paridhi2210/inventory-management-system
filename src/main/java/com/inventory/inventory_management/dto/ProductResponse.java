@@ -10,17 +10,21 @@ public class ProductResponse {
     private String description;
     private BigDecimal price;
     private Integer quantity;
+    private Long categoryId;
+private String categoryName;
 
-    public ProductResponse(Long id, String name,
-            String description, BigDecimal price, Integer quantity) {
+   public ProductResponse(Long id, String name,
+        String description, BigDecimal price,
+        Integer quantity, Long categoryId, String categoryName) {
 
-        this.id = id;
-        this.name = name;
-        this.description = description;
-        this.price = price;
-        this.quantity = quantity;
-    }
-
+    this.id = id;
+    this.name = name;
+    this.description = description;
+    this.price = price;
+    this.quantity = quantity;
+    this.categoryId = categoryId;
+    this.categoryName = categoryName;
+}
     public Long getId() {
         return id;
     }
@@ -40,4 +44,11 @@ public class ProductResponse {
     public Integer getQuantity() {
         return quantity;
     }
+    public Long getCategoryId() {
+    return categoryId;
+}
+
+public String getCategoryName() {
+    return categoryName;
+}
 }
